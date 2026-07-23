@@ -1,50 +1,81 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+<!--
+  Sync Impact Report
+  Version change: 0.0.0 (template) → 1.0.0
+  Modified principles: N/A (initial fill from template)
+  Added sections: Core Principles (5 principles), Tech Stack & Storage, Development Workflow, Governance
+  Removed sections: N/A
+  Templates requiring updates:
+    ✅ .specify/templates/plan-template.md (constitution check gate aligned)
+    ✅ .specify/templates/spec-template.md (no change needed)
+    ✅ .specify/templates/tasks-template.md (no change needed)
+  Follow-up TODOs: None
+-->
+
+# Game Retrospective App Constitution
 
 ## Core Principles
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+### I. Monorepo Architecture
+- Frontend (`apps/frontend`) and backend (`apps/backend`) MUST remain separate packages with independent dependencies.
+- Shared types, interfaces, and constants MUST live in the root `shared/` directory.
+- All packages MUST use ESModule (`"type": "module"` in package.json).
+- Each package MUST have its own `package.json` with clearly scoped dependencies.
+- No package MAY directly import from another package's internal modules; only `shared/` exports are shared.
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+### II. User Authentication & Authorization
+- Users MUST register with email and password; authentication MUST use token-based sessions (JWT or equivalent).
+- Authorization MUST protect all retrospective mutation endpoints (create, update, delete).
+- User profiles MUST be manageable exclusively by the owning user.
+- Unauthenticated users MAY view published retrospectives but MUST NOT create or edit them.
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+### III. Retrospective Workflow
+- Every retrospective MUST follow the lifecycle: **Create (draft)** → **Review (pending)** → **Published**.
+- A game MUST be at least 5 years old at the time of retrospective creation to qualify.
+- Published retrospectives MUST be publicly readable; drafts MUST be visible only to the author.
+- The unpublished workflow MUST allow editing of draft/review retrospectives before publishing.
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+### IV. Testing Discipline
+- All modules MUST have corresponding unit tests written with Vitest.
+- Integration tests MUST cover every API endpoint and critical database operation.
+- Tests MUST be written before implementation (Red-Green-Refactor).
+- Test files MUST be placed in a `__tests__/` directory adjacent to the source or in a top-level `tests/` directory.
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+### V. Quality & Data Integrity
+- Game age validation (minimum 5 years) MUST be enforced at both the API layer and the database/Mongoose schema layer.
+- Retrospective content MUST focus on the game's industry impact, not general reviews.
+- Input validation MUST reject malformed or incomplete payloads with descriptive error messages.
+- All application errors MUST be logged using structured logging with severity levels.
 
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
+## Tech Stack & Storage
 
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
+| Domain       | Technology            | Constraint                                    |
+| :----------- | :-------------------- | :-------------------------------------------- |
+| Frontend     | React + Vite          | JavaScript, ESModule, modern browser targets  |
+| Backend      | Express.js            | JavaScript, ESModule, RESTful API design      |
+| Database     | MongoDB + Mongoose    | Data integrity via schema validation at ODM   |
+| Language     | JavaScript (ESModule) | Across frontend, backend, and shared packages |
+| Testing      | Vitest                | Unit + integration; run before every merge     |
+| Monorepo     | npm workspaces        | Root `package.json` references `apps/*` & `shared` |
 
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
+## Development Workflow
 
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+- Every feature MUST begin with a specification (`/speckit.specify`) and a plan (`/speckit.plan`).
+- Implementation MUST follow the task list generated by `/speckit.tasks`.
+- Commits SHOULD be granular — one commit per logical task with a descriptive message.
+- CI MUST execute the full Vitest suite; a failing suite BLOCKS merge.
+- All PRs REQUIRE at least one code review before merging to the default branch.
+- The `docs/` directory is for reference materials; delete `.gitkeep` files when populating.
 
 ## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
+- This constitution defines the non-negotiable rules of the project. All contributors MUST comply.
+- Amendments require a documented rationale, a version bump, and an updated migration path.
+- Versioning follows MAJOR.MINOR.PATCH:
+  - MAJOR: Backward-incompatible principle removals or redefinitions.
+  - MINOR: New principles or materially expanded guidance.
+  - PATCH: Clarifications, typo fixes, non-semantic refinements.
+- Every PR and review MUST verify compliance with the current constitution.
+- Complexity MUST be justified; prefer simple solutions (YAGNI).
+- Refer to `README.md` for runtime development guidance and tool setup instructions.
 
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+**Version**: 1.0.0 | **Ratified**: 2026-07-23 | **Last Amended**: 2026-07-23
