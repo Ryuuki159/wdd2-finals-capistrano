@@ -2,11 +2,35 @@ export const HTTP_STATUS = {
   OK: 200,
   CREATED: 201,
   BAD_REQUEST: 400,
+  UNAUTHORIZED: 401,
   NOT_FOUND: 404,
+  CONFLICT: 409,
+  TOO_MANY_REQUESTS: 429,
   INTERNAL_SERVER_ERROR: 500,
 };
 
 export const API_BASE_PATHS = {
   API: '/api',
   HEALTH: '/health',
+  AUTH: '/api/auth',
+};
+
+export const AUTH_COOKIE_NAMES = {
+  ACCESS_TOKEN: 'access_token',
+  REFRESH_TOKEN: 'refresh_token',
+};
+
+export const ERROR_CODES = {
+  VALIDATION_ERROR: 'VALIDATION_ERROR',
+  INVALID_CREDENTIALS: 'INVALID_CREDENTIALS',
+  INVALID_PASSWORD: 'INVALID_PASSWORD',
+  TOKEN_EXPIRED: 'TOKEN_EXPIRED',
+  EMAIL_EXISTS: 'EMAIL_EXISTS',
+  RATE_LIMITED: 'RATE_LIMITED',
+};
+
+export const RATE_LIMITS = {
+  LOGIN: { windowMs: 60 * 1000, max: 5 },
+  REGISTER: { windowMs: 60 * 1000, max: 3 },
+  CHANGE_PASSWORD: { windowMs: 60 * 1000, max: 3 },
 };
